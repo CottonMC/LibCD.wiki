@@ -1,0 +1,1 @@
+Welcome to the LibCD wiki! Here, you can find information on various functions LibCD provides.
