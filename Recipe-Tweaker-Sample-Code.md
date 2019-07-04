@@ -1,10 +1,5 @@
 Below is a sample script, written in JavaScript, to register new recipes for each vanilla recipe type through the Tweaker system. It would be placed at the location `data/libcd/tweaker/recipe_sample.js`.
 ```js
-//Util class for getting registered stuff that's obfuscated in production
-var TweakerUtils = Java.type('io.github.cottonmc.libcd.tweaker.TweakerUtils');
-//The tweaker class to register into
-var RecipeTweaker = Java.type('io.github.cottonmc.libcd.tweaker.RecipeTweaker');
-
 //A shorthand to get a stick input.
 var stick = "minecraft:stick";
 //A shorthand to get a crafting table output
@@ -35,6 +30,10 @@ RecipeTweaker.addSmelting("minecraft:potion->minecraft:water", TweakerUtils.crea
 
 //create a recipe to blast a piece of coal -> a diamond. Takes 4x the fuel and time of a standard blasting operation.
 RecipeTweaker.addBlasting("minecraft:coal", TweakerUtils.createItemStack("minecraft:diamond", 1), 400, 0.7);
+
+//create a recipe to blast anything in the #minecraft:coals tag with the nbt tag {Custom:3} or a piece of obsidian -> a diamond block.
+//Takes 4x the fuel and time of a standard blasting operation
+RecipeTweaker.addBlasting(RecipeTweaker.makeIngredient("fuzzy", "#minecraft:coals{CustomTag:3}", "minecraft:obsidian"), TweakerUtils.createItemStack("minecraft:diamond_block", 1), 400, 0.7);
 
 //create a recipe to smoke a log -> a block of charcoal. Takes 4x the fuel and time of a standard smoking operation.
 RecipeTweaker.addSmoking("#minecraft:logs", TweakerUtils.createItemStack("minecraft:coal_block", 1), 400, 0.7);
