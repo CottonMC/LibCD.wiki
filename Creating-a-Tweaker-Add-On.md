@@ -5,6 +5,9 @@ The `Tweaker` interface contains two methods: one called before tweaker scripts 
 
 All tweaker classes need to be registered through the static method `Tweaker.addTweaker()`. The registered class will be passed as an object to scripts using the String `callName` parameter, so that scripts can call tweaker methods without needing to explicitly import all the tweakers they need. See the built-in [RecipeTweaker](https://github.com/CottonMC/LibCD/blob/master/src/main/java/io/github/cottonmc/libcd/tweaker/RecipeTweaker.java) and [Cotton's CauldronTweaker](https://github.com/CottonMC/cotton/blob/master/src/main/java/io/github/cottonmc/cotton/tweaker/CauldronTweaker.java) classes for examples.
 
+## Assistant classes
+There are various classes, like the `TweakerUtils` class, that are helpful to be able to call from a script but shouldn't be registered as a full tweaker. If you want to add an assistant class, you can register it through the `Tweaker.addAssistant()` method. Pass an instance of the class and a name to call it by in scripts. This name must be unique; it cannot be shared by any other assistant class or by any tweaker.
+
 ## Adding support for your recipes
 LibCD already contains and registers a tweaker class for adding recipes. Because of that, you don't need to register your own tweaker class if you just want to support adding recipes. All you need is a static void with at least two method calls: `RecipeTweaker.getRecipeId()` to generate a unique identifier for the recipe, and `RecipeTweaker.addRecipe()` to add the recipe to the recipe manager. See [Practical Witchcraft's recipe tweaker class](https://github.com/CottonMC/PracticalWitchcraft/blob/master/src/main/java/io/github/cottonmc/witchcraft/recipe/WitchcraftRecipeTweaker.java) for an example.
 
