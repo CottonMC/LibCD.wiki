@@ -8,6 +8,12 @@ var table = TweakerUtils.createItemStack("minecraft:crafting_table", 1);
 //remove the vanilla crafting table recipe, so we can use ours instead
 RecipeTweaker.removeRecipe("minecraft:crafting_table");
 
+//create a recipe for a piece of tall grass and a piece of bonemeal -> a two-high piece of tall grass.
+RecipeTweaker.addShapeless(["minecraft:grass", "minecraft:bone_meal"], TweakerUtils.createItemStack("minecraft:tall_grass", 1));
+
+//create a recipe for a stone pickaxe and a diamond -> a diamond pickaxe with 1 durability left.
+RecipeTweaker.addShapeless(["minecraft:stone_pickaxe", "minecraft:diamond"], TweakerUtils.createItemStack("minecraft:diamond_pickaxe{Damage:1560}", 1));
+
 //create a recipe for a stick above a stone block with two oak planks on the right -> a crafting table
 RecipeTweaker.addShaped([[stick, "minecraft:oak_planks"], ["minecraft:stone", "minecraft:oak_planks"]], table);
 
