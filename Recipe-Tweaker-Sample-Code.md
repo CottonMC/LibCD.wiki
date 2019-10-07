@@ -16,9 +16,7 @@ RecipeTweaker.addShapeless(["minecraft:stone_pickaxe", "minecraft:diamond"], Twe
 
 //create a recipe for a stone pickaxe, a diamond, and an iron ingot -> a diamond pickaxe with 131 durability (the amount a stone pick has) left, along with an enchantment, lore and a custom name.
 var newPickStack = TweakerUtils.createItemStack("minecraft:diamond_pickaxe", 1);
-newPickStack = TweakerUtils.setDamage(newPickStack, 1430);
 newPickStack = TweakerUtils.setName(newPickStack, "Patched Pickaxe");
-newPickStack = TweakerUtils.enchant(newPickStack, "minecraft:fortune", 1);
 newPickStack = TweakerUtils.addLore(newPickStack, [
     "A stone pick strengthened",
     "with iron and diamond.",
@@ -26,6 +24,8 @@ newPickStack = TweakerUtils.addLore(newPickStack, [
     "should be able to mine",
     "better than usual."
 ]);
+newPickStack = TweakerUtils.setDamage(newPickStack, 1430);
+newPickStack = TweakerUtils.enchant(newPickStack, "minecraft:fortune", 1);
 RecipeTweaker.addShapeless(["minecraft:stone_pickaxe", "minecraft:diamond", "minecraft:iron_ingot"], newPickStack);
 
 //create a recipe for a stick above a stone block with two oak planks on the right -> a crafting table
