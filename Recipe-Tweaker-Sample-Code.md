@@ -1,4 +1,4 @@
-Below is a sample script, written in JavaScript, to register new recipes for each vanilla recipe type through the Tweaker system. It would be placed at the location `data/libcd/tweaker/recipe_sample.js`.
+Below is a sample script, written in JavaScript, to register new recipes for each vanilla recipe type through the Tweaker system. It would be placed at the location `data/libcd/tweakers/recipe_sample.js`.
 ```js
 //A shorthand to get a stick input.
 var stick = "minecraft:stick";
