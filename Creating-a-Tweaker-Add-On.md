@@ -1,10 +1,13 @@
 Tweakers are designed to be extensible, so other mods can add support for their own recipes and systems. Starting with LibCD 2.0, tweakers are added inside the `initTweakers` block of a `LibCDInitializer` set as a `libcd` entrypoint in Fabric. The `initTweakers` block is passed an instance of the `TweakerManager` which is used for registration of tweakers, assistants, and stack factories.
 
+## Naming
+All tweakers and assistants are given string names using package notation, e.g. LibCD's built-in `"libcd.recipe.RecipeTweaker"`. If you need to register multiple copies of the same tweaker, such as with [Artis](https://www.curseforge.com/minecraft/mc-mods/artis) tables, you should specify a standard package notation name, then append an `@` symbol and the discriminating ID for the instance of the assistant. Using Artis as an example, a tweaker for a table named `artis:test_table` would be named `"artis.ArtisTweaker@artis:test_table"`.
+
 ## Tweaker Manager
 The tweaker manager contains the following methods for extending tweakers:
-- `public void addTweaker(String name, Tweaker tweaker)` - Registers a tweaker instance to the given name. The name should have package notation; e.g. LibCD's built-in `"libcd.recipe.RecipeTweaker"`.
-- `public void addAssistant(String name, Object assistant)` - Registers an assistant class to the given name. The name should have package notation like a tweaker.
-- `public void addAssistantFactory(String name, Function<ScriptBridge, Object> factory)` - Registers a factory for an assistant class to the given name. The name should have package notation like a tweaker or assistant.
+- `public void addTweaker(String name, Tweaker tweaker)` - Registers a tweaker instance to the given name. The name should have package notation (see above).
+- `public void addAssistant(String name, Object assistant)` - Registers an assistant class to the given name. The name should have package notation (see above).
+- `public void addAssistantFactory(String name, Function<ScriptBridge, Object> factory)` - Registers a factory for an assistant class to the given name. The name should have package notation (see above).
 - `public void addStackFactory(Identifier id, TweakerStackFactory factory)` - Registers a factory for getting specific stacks based on an identifier. Accessed from a script as `factory:id->factory:stack`.
 
 ## Tweakers
